@@ -197,7 +197,7 @@ export function BusinessSquare() {
                   variant="outline"
                   className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-md transition-all duration-300"
                 >
-                  <a href="https://extraconomy.com/confimeasanita"
+                  <a href="https://www.business-square.it/"
                   target="_blank"
                   rel="noopener noreferrer">
                     Scopri di Più
