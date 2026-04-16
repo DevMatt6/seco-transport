@@ -10,6 +10,7 @@ import { Sostenibilita } from '@/pages/Sostenibilita';
 import { Servizi } from '@/pages/Servizi';
 import { Eventi } from '@/pages/Eventi';
 import { Contatti } from '@/pages/Contatti';
+import { Blog } from '@/pages/Blog';
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
             <Route path="/sostenibilita" element={<Sostenibilita />} />
             <Route path="/servizi" element={<Servizi />} />
             <Route path="/eventi" element={<Eventi />} />
+            <Route path="/blog" element={<Blog />} />
             <Route path="/contatti" element={<Contatti />} />
           </Routes>
         </main>

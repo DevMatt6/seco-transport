@@ -12,6 +12,7 @@ const navItems = [
   { label: 'Sostenibilità', href: '/sostenibilita' },
   { label: 'Servizi', href: '/servizi' },
   { label: 'Eventi', href: '/eventi' },
+  { label: 'Blog', href: '/blog' },
   { label: 'Contatti', href: '/contatti' },
 ];
 
