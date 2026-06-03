@@ -1,179 +1,188 @@
-import { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, ChevronDown } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const navItems = [
-	{ label: "Home", href: "/" },
-	{ label: "Chi Siamo", href: "/chi-siamo" },
-	//{ label: 'Business Square', href: '/business-square' },
-	{ label: "La Nostra Sanità", href: "/sanita" },
-	{ label: "Sostenibilità", href: "/sostenibilita" },
-	{ label: "Servizi", href: "/servizi" },
-	{ label: "Eventi", href: "/eventi" },
-	{ label: "Blog", href: "/blog" },
-	{ label: "Contatti", href: "/contatti" },
+  { label: 'Home', href: '/' },
+  { label: 'Chi Siamo', href: '/chi-siamo' },
+  {
+    label: 'Servizi',
+    href: '/servizi',
+    children: [
+      { label: 'Trasporti Nazionali & Internazionali', href: '/servizi/trasporti' },
+      { label: 'Logistica & Facchinaggio', href: '/servizi/logistica' },
+      { label: 'Traslochi Completi', href: '/servizi/traslochi' },
+      { label: 'Corriere & Servizio Consegne', href: '/servizi/corriere' },
+      { label: 'Gestione Magazzini', href: '/servizi/magazzini' },
+    ],
+  },
+  { label: 'Contatti', href: '/contatti' },
 ];
 
 export function Header() {
-	const [isScrolled, setIsScrolled] = useState(false);
-	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-	const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const location = useLocation();
 
-	useEffect(() => {
-		const handleScroll = () => {
-			setIsScrolled(window.scrollY > 20);
-		};
-		window.addEventListener("scroll", handleScroll);
-		return () => window.removeEventListener("scroll", handleScroll);
-	}, []);
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-	useEffect(() => {
-		setIsMobileMenuOpen(false);
-	}, [location]);
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
+  }, [location]);
 
-	return (
-		<>
-			{/* Top Bar */}
-			<div className="bg-navy text-white py-2 px-4 hidden md:block">
-				<div className="max-w-7xl mx-auto flex justify-between items-center text-sm">
-					<div className="flex items-center gap-6">
-						<a
-							href="tel:+390687153823"
-							className="flex items-center gap-2 hover:text-cyan-soft transition-colors"
-						>
-							<Phone className="w-4 h-4" />
-							<span>+39 0687 153823</span>
-						</a>
-						<a
-							href="mailto:segreteria@confimeasanita.org"
-							className="flex items-center gap-2 hover:text-cyan-soft transition-colors"
-						>
-							<Mail className="w-4 h-4" />
-							<span>segreteria@confimeasanita.org</span>
-						</a>
-					</div>
-					<div className="flex items-center gap-4">
-						<span className="text-cyan-soft">Parte di Confimea Imprese</span>
-					</div>
-				</div>
-			</div>
+  // Quando scrolled: sfondo bianco, testo blu. Quando transparent: sfondo trasparente, testo bianco.
+  const transparent = !isScrolled;
 
-			{/* Main Header */}
-			<header
-				className={`sticky top-0 z-50 transition-all duration-300 ${
-					isScrolled ? "bg-white/95 backdrop-blur-md shadow-lg" : "bg-white"
-				}`}
-			>
-				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-					<div className="flex items-center justify-between h-20">
-						{/* Logo */}
-						<Link to="/" className="flex items-center gap-3">
-							<img
-								src="/logo-confimea.svg"
-								alt="Confimea Sanità"
-								className="h-12 w-auto"
-							/>
-						</Link>
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-white shadow-lg py-3'
+          : 'bg-transparent border-b border-white/20 py-5'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
 
-						{/* Desktop Navigation */}
-						<nav className="hidden lg:flex items-center gap-1">
-							{navItems.map((item) => (
-								<Link
-									key={item.href}
-									to={item.href}
-									className={`relative px-3 py-2 text-sm font-medium transition-colors rounded-md group ${
-										location.pathname === item.href
-											? "text-navy"
-											: "text-gray-600 hover:text-navy"
-									}`}
-								>
-									{item.label}
-									<span
-										className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-healthcare transition-all duration-300 ${
-											location.pathname === item.href
-												? "w-4/5"
-												: "w-0 group-hover:w-4/5"
-										}`}
-									/>
-								</Link>
-							))}
-						</nav>
+        {/* Logo — bianco quando trasparente, originale quando scrolled */}
+        <Link to="/" className="flex items-center">
+          <img
+            src="/logo-seco.svg"
+            alt="Se.co. Transport Srl"
+            className={`h-10 w-auto transition-all duration-300 ${
+              transparent ? 'brightness-0 invert' : ''
+            }`}
+          />
+        </Link>
 
-						{/* CTA Button */}
-						<div className="hidden lg:block">
-							<Button
-								asChild
-								className="bg-healthcare hover:bg-healthcare-dark text-white shadow-button transition-all duration-300 hover:scale-105"
-							>
-								<Link to="/contatti">Diventa Associato</Link>
-							</Button>
-						</div>
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-1">
+          {navItems.map((item) =>
+            item.children ? (
+              <div
+                key={item.href}
+                className="relative"
+                onMouseEnter={() => setOpenDropdown(item.href)}
+                onMouseLeave={() => setOpenDropdown(null)}
+              >
+                <button
+                  className={`flex items-center gap-1 px-4 py-2 text-sm font-semibold rounded-md transition-colors ${
+                    location.pathname.startsWith('/servizi')
+                      ? 'text-[#f47820]'
+                      : transparent
+                      ? 'text-white hover:text-[#f47820]'
+                      : 'text-[#1a3a6b] hover:text-[#f47820]'
+                  }`}
+                >
+                  {item.label}
+                  <ChevronDown className="w-4 h-4" />
+                </button>
+                <AnimatePresence>
+                  {openDropdown === item.href && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute top-full left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-gray-100 py-2 z-50"
+                    >
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          to={child.href}
+                          className="block px-4 py-2.5 text-sm text-[#1a3a6b] hover:bg-orange-50 hover:text-[#f47820] transition-colors"
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <Link
+                key={item.href}
+                to={item.href}
+                className={`px-4 py-2 text-sm font-semibold rounded-md transition-colors ${
+                  location.pathname === item.href
+                    ? 'text-[#f47820]'
+                    : transparent
+                    ? 'text-white hover:text-[#f47820]'
+                    : 'text-[#1a3a6b] hover:text-[#f47820]'
+                }`}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+          <Link
+            to="/contatti"
+            className="ml-3 px-5 py-2.5 bg-[#f47820] text-white text-sm font-bold rounded-full hover:bg-[#d4651a] transition-colors shadow-md"
+          >
+            Richiedi Preventivo
+          </Link>
+        </nav>
 
-						{/* Mobile Menu Button */}
-						<button
-							onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-							className="lg:hidden p-2 rounded-md text-navy hover:bg-gray-100 transition-colors"
-							aria-label="Toggle menu"
-						>
-							{isMobileMenuOpen ? (
-								<X className="w-6 h-6" />
-							) : (
-								<Menu className="w-6 h-6" />
-							)}
-						</button>
-					</div>
-				</div>
+        {/* Mobile Toggle */}
+        <button
+          className={`md:hidden p-2 transition-colors ${
+            transparent ? 'text-white' : 'text-[#1a3a6b]'
+          }`}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+        >
+          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
 
-				{/* Mobile Menu */}
-				<AnimatePresence>
-					{isMobileMenuOpen && (
-						<motion.div
-							initial={{ opacity: 0, height: 0 }}
-							animate={{ opacity: 1, height: "auto" }}
-							exit={{ opacity: 0, height: 0 }}
-							transition={{ duration: 0.3 }}
-							className="lg:hidden bg-white border-t"
-						>
-							<nav className="flex flex-col p-4 space-y-2">
-								{navItems.map((item, index) => (
-									<motion.div
-										key={item.href}
-										initial={{ opacity: 0, x: -20 }}
-										animate={{ opacity: 1, x: 0 }}
-										transition={{ delay: index * 0.05 }}
-									>
-										<Link
-											to={item.href}
-											className={`block px-4 py-3 rounded-lg text-base font-medium transition-colors ${
-												location.pathname === item.href
-													? "bg-navy/10 text-navy"
-													: "text-gray-600 hover:bg-gray-50 hover:text-navy"
-											}`}
-										>
-											{item.label}
-										</Link>
-									</motion.div>
-								))}
-								<motion.div
-									initial={{ opacity: 0, x: -20 }}
-									animate={{ opacity: 1, x: 0 }}
-									transition={{ delay: navItems.length * 0.05 }}
-									className="pt-4"
-								>
-									<Button
-										asChild
-										className="w-full bg-healthcare hover:bg-healthcare-dark text-white"
-									>
-										<Link to="/contatti">Diventa Associato</Link>
-									</Button>
-								</motion.div>
-							</nav>
-						</motion.div>
-					)}
-				</AnimatePresence>
-			</header>
-		</>
-	);
+      {/* Mobile Menu — sempre bianco */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-white border-t border-gray-100"
+          >
+            <div className="px-4 py-4 flex flex-col gap-1">
+              {navItems.map((item) => (
+                <div key={item.href}>
+                  <Link
+                    to={item.href}
+                    className="block px-3 py-2.5 text-sm font-semibold text-[#1a3a6b] hover:text-[#f47820] rounded-md hover:bg-orange-50 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                  {item.children && (
+                    <div className="ml-4 mt-1 flex flex-col gap-1">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          to={child.href}
+                          className="block px-3 py-2 text-sm text-gray-600 hover:text-[#f47820] transition-colors"
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+              <Link
+                to="/contatti"
+                className="mt-3 px-5 py-3 bg-[#f47820] text-white text-sm font-bold rounded-full text-center hover:bg-[#d4651a] transition-colors"
+              >
+                Richiedi Preventivo
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 }

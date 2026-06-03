@@ -4,13 +4,13 @@ import { Footer } from '@/components/layout/Footer';
 import { ScrollToTop } from '@/components/layout/ScrollToTop';
 import { Home } from '@/pages/Home';
 import { ChiSiamo } from '@/pages/ChiSiamo';
-import { BusinessSquare } from '@/pages/BusinessSquare';
-import { Sanita } from '@/pages/Sanita';
-import { Sostenibilita } from '@/pages/Sostenibilita';
 import { Servizi } from '@/pages/Servizi';
-import { Eventi } from '@/pages/Eventi';
+import { Trasporti } from '@/pages/Trasporti';
+import { Logistica } from '@/pages/Logistica';
+import { Traslochi } from '@/pages/Traslochi';
+import { Corriere } from '@/pages/Corriere';
+import { Magazzini } from '@/pages/Magazzini';
 import { Contatti } from '@/pages/Contatti';
-import { Blog } from '@/pages/Blog';
 
 function App() {
   return (
@@ -22,12 +22,12 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/chi-siamo" element={<ChiSiamo />} />
-            <Route path="/business-square" element={<BusinessSquare />} />
-            <Route path="/sanita" element={<Sanita />} />
-            <Route path="/sostenibilita" element={<Sostenibilita />} />
             <Route path="/servizi" element={<Servizi />} />
-            <Route path="/eventi" element={<Eventi />} />
-            <Route path="/blog" element={<Blog />} />
+            <Route path="/servizi/trasporti" element={<Trasporti />} />
+            <Route path="/servizi/logistica" element={<Logistica />} />
+            <Route path="/servizi/traslochi" element={<Traslochi />} />
+            <Route path="/servizi/corriere" element={<Corriere />} />
+            <Route path="/servizi/magazzini" element={<Magazzini />} />
             <Route path="/contatti" element={<Contatti />} />
           </Routes>
         </main>

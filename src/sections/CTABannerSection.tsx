@@ -9,89 +9,46 @@ export function CTABannerSection() {
 
   return (
     <section ref={ref} className="relative py-20 lg:py-28 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 gradient-navy" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1a3a6b] to-[#0d2240]" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#f47820]/15 rounded-full blur-3xl translate-x-1/3 -translate-y-1/3" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -translate-x-1/3 translate-y-1/3" />
 
-      {/* Decorative Elements */}
-      <div className="absolute top-0 left-0 w-64 h-64 bg-healthcare/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.h2
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center"
+          className="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-5"
         >
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6"
-          >
-            Unisciti a Confimea Sanità
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10"
-          >
-            Diventa parte di una rete nazionale di imprese del settore sanitario.
-            Insieme possiamo raggiungere risultati straordinari.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <Button
-              asChild
-              size="lg"
-              className="bg-healthcare hover:bg-healthcare-light text-white shadow-button transition-all duration-300 hover:scale-105 group animate-pulse-soft"
-            >
-              <Link to="/contatti">
-                Contattaci Ora
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white text-white bg-transparent hover:bg-white hover:text-navy transition-all duration-300"
-            >
-              <a href="tel:+390687153823">
-                <Phone className="mr-2 w-5 h-5" />
-                +39 0687 153823
-              </a>
-            </Button>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8"
-          >
-            {[
-              { value: '500+', label: 'Imprese Associate' },
-              { value: '20+', label: 'Regioni Presenti' },
-              { value: '50+', label: 'Eventi all\'Anno' },
-              { value: '15+', label: 'Anni di Esperienza' },
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl sm:text-4xl font-bold text-healthcare mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-gray-400 text-sm">{stat.label}</div>
-              </div>
-            ))}
-          </motion.div>
+          Hai bisogno di un preventivo?
+        </motion.h2>
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-gray-300 text-lg max-w-2xl mx-auto mb-10"
+        >
+          Contattaci oggi stesso. Il nostro team è pronto a fornirti una soluzione su misura
+          per le tue esigenze di trasporto e logistica.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={isVisible ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-col sm:flex-row gap-4 justify-center"
+        >
+          <Button asChild size="lg" className="bg-[#f47820] hover:bg-[#d4651a] text-white font-bold rounded-full px-10 shadow-lg transition-all hover:scale-105">
+            <Link to="/contatti">
+              Contattaci Ora
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="border-white text-white bg-transparent hover:bg-white hover:text-[#1a3a6b] rounded-full px-10 transition-all">
+            <a href="tel:+3915343711100">
+              <Phone className="mr-2 w-5 h-5" />
+              Chiama Ora
+            </a>
+          </Button>
         </motion.div>
       </div>
     </section>
